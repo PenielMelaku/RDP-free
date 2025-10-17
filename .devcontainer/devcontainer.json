@@ -1,0 +1,16 @@
+{
+  "name": "Spotify SSH Proxy",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {},
+    "ghcr.io/devcontainers/features/git:1": {}
+  },
+  "forwardPorts": [22, 3128, 8080],
+  "portsAttributes": {
+    "22": {
+      "label": "SSH Access",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/ssh-setup.sh"
+}
